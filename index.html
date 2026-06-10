@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Fall of the House of Usher - Interactive Student Worksheet</title>
+    <style>
+        /* Document Setup */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #2c2520;
+            background-color: #fcfbfa;
+            margin: 0;
+            padding: 40px 20px 80px 20px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        /* Fixed Download Control Bar */
+        .download-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #3d2f28;
+            border-top: 3px solid #7c1a22;
+            padding: 15px 20px;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.15);
+        }
+
+        .download-btn {
+            background-color: #7c1a22;
+            color: #f3eee7;
+            border: none;
+            padding: 12px 30px;
+            font-family: 'Georgia', serif;
+            font-size: 11pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: background-color 0.2s ease;
+        }
+
+        .download-btn:hover {
+            background-color: #a1242e;
+        }
+
+        /* Gothic Title Banner */
+        .header-banner {
+            background-color: #3d2f28;
+            color: #f3eee7;
+            padding: 25px 20px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            border-bottom: 3px solid #7c1a22;
+        }
+
+        .header-banner h1 {
+            margin: 0;
+            font-size: 22pt;
+            font-weight: normal;
+            letter-spacing: 1px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .header-banner .subtitle {
+            margin: 8px 0 0 0;
+            font-size: 12pt;
+            font-style: italic;
+            text-align: center;
+            color: #d1c7bd;
+        }
+
+        /* Student Metadata Layout */
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 1px double #b5a89b;
+            padding-bottom: 20px;
+        }
+
+        .info-cell {
+            font-size: 11pt;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-cell label {
+            font-weight: bold;
+            margin-right: 10px;
+            color: #3d2f28;
+        }
+
+        .info-cell input[type="text"] {
+            flex-grow: 1;
+            border: none;
+            border-bottom: 1px solid #7c1a22;
+            background: transparent;
+            font-family: 'Georgia', serif;
+            font-size: 11pt;
+            color: #2c2520;
+            padding: 2px 5px;
+        }
+
+        .info-cell input[type="text"]:focus {
+            outline: none;
+            border-bottom: 2px solid #3d2f28;
+        }
+
+        h2 {
+            font-size: 14pt;
+            color: #7c1a22;
+            border-left: 4px solid #3d2f28;
+            padding-left: 10px;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            margin: 0 0 12px 0;
+            text-align: justify;
+        }
+
+        .story-box {
+            background-color: #f7f4ee;
+            border: 1px solid #e1d9ce;
+            padding: 25px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+        }
+
+        .story-box p {
+            font-size: 11pt;
+            margin-bottom: 14px;
+        }
+
+        .highlight-simile {
+            background-color: #f1e3e4;
+            border-bottom: 1px dashed #7c1a22;
+            padding: 0 2px;
+        }
+
+        .highlight-metaphor {
+            background-color: #e2ebec;
+            border-bottom: 1px dashed #2a5c63;
+            padding: 0 2px;
+        }
+        
+        .key-box {
+            margin: -10px 0 20px 0;
+            font-size: 9.5pt;
+            font-style: italic;
+            color: #555;
+            text-align: right;
+        }
+        
+        .key-box span {
+            padding: 2px 6px;
+            margin-left: 10px;
+            border-radius: 3px;
+        }
+
+        /* Part 2: Interactive Multiple Choice */
+        .question-block {
+            margin-bottom: 22px;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #3d2f28;
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding-left: 5px;
+            margin: 0;
+        }
+
+        .options-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .options-list label {
+            cursor: pointer;
+            padding-left: 8px;
+            user-select: none;
+        }
+
+        .options-list input[type="radio"] {
+            accent-color: #7c1a22;
+            margin-top: 4px;
+            cursor: pointer;
+        }
+
+        /* Part 3: Interactive Textareas */
+        .analysis-block {
+            margin-bottom: 25px;
+        }
+
+        .analysis-quote {
+            font-style: italic;
+            background-color: #f7f4ee;
+            border-left: 3px solid #7c1a22;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            color: #4a403a;
+        }
+
+        .write-in-textarea {
+            width: 100%;
+            height: 100px;
+            border: 1px solid #c8bdaf;
+            background-color: #fff;
+            border-radius: 4px;
+            padding: 12px;
+            font-family: 'Georgia', serif;
+            font-size: 11pt;
+            color: #2c2520;
+            resize: vertical;
+        }
+
+        .write-in-textarea:focus {
+            outline: none;
+            border: 1px solid #7c1a22;
+            box-shadow: 0 0 5px rgba(124, 26, 34, 0.2);
+        }
+
+        /* Print Layout Configurations */
+        @media print {
+            body { 
+                padding: 0; 
+                background-color: #fff; 
+            }
+            .download-bar { 
+                display: none !important; 
+            }
+            .write-in-textarea { 
+                border: 1px solid #c8bdaf; 
+                height: 100px; 
+                resize: none;
+            }
+            .info-cell input[type="text"] {
+                border-bottom: 1px solid #000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="download-bar">
+        <button class="download-btn" onclick="window.print()">Download Sheet as PDF</button>
+    </div>
+
+    <form id="worksheetForm" onsubmit="event.preventDefault();">
+        <div class="header-banner">
+            <h1>The Fall of the House of Usher</h1>
+            <div class="subtitle">An Interactive High School Reading & Literary Analysis Worksheet</div>
+        </div>
+
+        <div class="student-info">
+            <div class="info-cell">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" name="studentName">
+            </div>
+            <div class="info-cell">
+                <label for="assignmentDate">Date:</label>
+                <input type="text" id="assignmentDate" name="assignmentDate">
+            </div>
+            <div class="info-cell">
+                <label for="classPeriod">Class Period:</label>
+                <input type="text" id="classPeriod" name="classPeriod">
+            </div>
+            <div class="info-cell">
+                <label for="teacherName">Teacher:</label>
+                <input type="text" id="teacherName" name="teacherName">
+            </div>
+        </div>
+
+        <h2>Part 1: Abridged Story Reading</h2>
+        <div class="key-box">
+            Literary Devices Key: 
+            <span class="highlight-simile">Highlighted Similes</span>
+            <span class="highlight-metaphor">Highlighted Metaphors</span>
+        </div>
+        
+        <div class="story-box">
+            <p>During the whole of a dull, dark, and soundless day in the autumn of the year, when the clouds hung oppressively low in the heavens, I had been passing alone, on horseback, through a singularly dreary tract of country. At length I found myself, as the shades of the evening drew on, within view of the melancholy House of Usher. I know not how it was, but, with the first glimpse of the building, a sense of insufferable gloom pervaded my spirit.</p>
+            
+            <p>I looked upon the scene before me—upon the mere house, and the simple landscape features of the domain—upon the bleak walls—upon the vacant eye-like windows—and upon a few white trunks of decayed trees—with an utter depression of soul. <span class="highlight-metaphor">The windows were dark, vacant eyes staring out into the void</span>, casting a chilling spell over the land. What was it, I paused to think, what was it that so unnerved me in the contemplation of the House of Usher? It was a mystery I could not solve.</p>
+            
+            <p>Its proprietor, Roderick Usher, had been one of my boon companions in boyhood; but many years had elapsed since our last meeting. A letter, however, had lately reached me in a distant part of the country—a letter from him, which, in its wildly importunate nature, had admitted of no other than a personal reply. The MS. evidenced nervous agitation. The writer spoke of acute bodily illness—of a mental disorder which oppressed him—and of an earnest desire to see me, as his best and indeed his only personal friend, with a view of attempting, by the cheerfulness of my society, some alleviation of his malady.</p>
+            
+            <p>Shaking off from my spirit what must have been a dream, I scanned the more narrow aspect of the mansion. <span class="highlight-simile">The ancient house stood like a rotting skull upon the forgotten hillside</span>. The principle of its architecture seemed to be that of great antiquity. The discoloration of ages had been great. Minute fungi overspread the whole exterior, hanging from the eaves in a fine tangled web-work. Yet all this was apart from any extraordinary dilapidation. No portion of the masonry had fallen; and there appeared to be a wild inconsistency between its still perfect adaptation of parts, and the crumbling condition of the individual stones. Perhaps the eye of a scrutinizing observer might have discovered a barely perceptible fissure, which, extending from the roof of the building in front, made its way down the wall in a zigzag direction, until it became lost in the sullen waters of the dark tarn.</p>
+            
+            <p>Upon my entrance, Roderick Usher arose from a sofa and greeted me with a vivacity that seemed forced. We sat down; and for some moments, while he spoke not, I gazed upon him with a feeling half of pity, half of awe. Surely, man had never before so terribly altered, in so brief a period, as had Roderick Usher! <span class="highlight-simile">His skin was as pale as a freshly carved marble tombstone</span>. The silken hair, too, had been suffered to grow all unheeded and floated rather than fell about his face.</p>
+            
+            <p>I learned that his sister, the Lady Madeline, his sole companion for long years and his last relative on earth, was desperately ill. As he spoke of her, she passed slowly through a remote portion of the apartment, and, without having noticed my presence, disappeared. A dread disease had long baffled the skill of her physicians. The glimpse I had of her was to be my last while living; that evening, she succumbed to her mysterious cataleptic illness.</p>
+            
+            <p>At Roderick’s request, I aided him in temporarily entombed her body within one of the numerous vaults underneath the main walls of the building. <span class="highlight-metaphor">The ancient vault was a heavy iron cage of absolute dark</span>, deep beneath the crushing weight of the family estate. We placed the lid upon the coffin, screwed it down tight, and secured the massive door of iron, returning to the gloomy upper rooms of the house.</p>
+            
+            <p>One evening, several days after the burial, a fierce tempest broke out. Roderick entered my chamber, visibly trembling, with a wild light in his eyes. To calm him, I took up an old antique volume and read aloud. But as I read, a terrible coincidence occurred. From the deep recesses of the mansion, I heard a low, hollow, muffled sound, exactly matching the descriptions of breaking wood and ripping iron from the book. Roderick’s chair slid slowly toward the door. <span class="highlight-simile">He rocked from side to side like a frantic pendulum ticking away the final seconds of life</span>.</p>
+            
+            <p>Suddenly, the vast doors of the chamber flew wide open. There, standing outside the threshold, was the lofty and enshrouded figure of the Lady Madeline of Usher. There was blood upon her white robes, and the evidence of some bitter struggle upon every portion of her emaciated frame. For a moment she remained trembling and reeling to and fro upon the threshold—then, with a low moaning cry, fell heavily inward upon the person of her brother, and in her violent and now final death-agonies, bore him to the floor a corpse, and a victim to the terrors he had anticipated.</p>
+            
+            <p>From that chamber, and from that mansion, I fled aghast. The storm was still raging in all its wrath as I found myself crossing the old causeway. Suddenly there shot a fierce light along the path, and I turned to see whence a gleam so unusual could have issued, for the vast house and its shadows were alone behind me. The radiance was that of the full, setting, and blood-red moon, which now shone vividly through that once barely-discernible fissure, which I have before spoken of as extending from the roof of the building, in a zigzag direction, to the base. While I gazed, this fissure rapidly widened—there came a fierce blast of the whirlwind—the entire orb of the satellite burst at once upon my sight—my brain reeled as I saw the mighty walls rushing asunder— and <span class="highlight-metaphor">the dark, silent waters of the isolated tarn were a closing mouth</span>, swallowing the fragments of the House of Usher forever.</p>
+        </div>
+
+        <h2>Part 2: Reading Comprehension Questions</h2>
+        
+        <div class="question-block">
+            <div class="question-text">1. What atmosphere is established by the narrator's description of the setting in the opening paragraph?</div>
+            <ul class="options-list">
+                <li><input type="radio" id="q1a" name="q1" value="A"><label for="q1a">A) Joyful and nostalgic</label></li>
+                <li><input type="radio" id="q1b" name="q1" value="B"><label for="q1b">B) Oppressive, melancholic, and gloomy</label></li>
+                <li><input type="radio" id="q1c" name="q1" value="C"><label for="q1c">C) Exciting and adventurous</label></li>
+                <li><input type="radio" id="q1d" name="q1" value="D"><label for="q1d">D) Calm, serene, and peaceful</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">2. What did the narrator notice about the windows of the House of Usher upon his first arrival?</div>
+            <ul class="options-list">
+                <li><input type="radio" id="q2a" name="q2" value="A"><label for="q2a">A) They were bright and welcoming.</label></li>
+                <li><input type="radio" id="q2b" name="q2" value="B"><label for="q2b">B) They were broken and shattered by the wind.</label></li>
+                <li><input type="radio" id="q2c" name="q2" value="C"><label for="q2c">C) They were vacant and resembled dark eyes.</label></li>
+                <li><input type="radio" id="q2d" name="q2" value="D"><label for="q2d">D) They were covered in thick iron bars.</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">3. Why did the narrator travel to visit Roderick Usher?</div>
+            <ul class="options-list">
+                <li><input type="radio" id="q3a" name="q3" value="A"><label for="q3a">A) To purchase a portion of the family's historic estate</label></li>
+                <li><input type="radio" id="q3b" name="q3" value="B"><label for="q3b">B) To investigate the strange ecosystem of the tarn</label></li>
+                <li><input type="radio" id="q3c" name="q3" value="C"><label for="q3c">C) To attend the wedding of Roderick and Lady Madeline</label></li>
+                <li><input type="radio" id="q3d" name="q3" value="D"><label for="q3d">D) To offer companionship to help alleviate Roderick's severe nervous illness</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">4. Which subtle architectural flaw did the narrator observe on the front wall of the mansion?</div>
+            <ul class="options-list">
+                <li><input type="radio" id="q4a" name="q4" value="A"><label for="q4a">A) A collapsed roof over the main entry parlor</label></li>
+                <li><input type="radio" id="q4b" name="q4" value="B"><label for="q4b">B) A narrow, zigzag crack running from the roof down to the lake</label></li>
+                <li><input type="radio" id="q4c" name="q4" value="C"><label for="q4c">C) A missing support pillar beneath the western wing</label></li>
+                <li><input type="radio" id="q4d" name="q4" value="D"><label for="q4d">D) Several shattered windows along the lower foundation</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">5. How does the narrator describe Roderick Usher's physical appearance when they reunite?</div>
+            <ul class="options-list">
+                <li><input type="radio" id="q5a" name="q5" value="A"><label for="q5a">A) Healthy, athletic, and full of vibrant life</label></li>
+                <li><input type="radio" id="q5b" name="q5" value="B"><label for="q5b">B) Shockingly pale, with neglected, floating silken hair</label></li>
+                <li><input type="radio" id="q5c" name="q5" value="C"><label for="q5c">C) Disfigured from a tragic accident in the woods</label></li>
+                <li><input type="radio" id="q5d" name="q5" value="D"><label for="q5d">D) Dressed in formal, luxurious royal garments</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">6. Who is Lady Madeline, and what happens to her shortly after the narrator's arrival?</div>
+            <ul class="options-list">
+                <li><input type="radio" id="q6a" name="q6" value="A"><label for="q6a">A) Roderick's mother; she flees the house in terror</label></li>
+                <li><input type="radio" id="q6b" name="q6" value="B"><label for="q6b">B) Roderick's sister; she succumbs to a mysterious illness and is entombed</label></li>
+                <li><input type="radio" id="q6c" name="q6" value="C"><label for="q6c">C) The family housekeeper; she quits due to poor working conditions</label></li>
+                <li><input type="radio" id="q6d" name="q6" value="D"><label for="q6d">D) Roderick's wife; she is cured of her sickness by the narrator</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">7. Where do Roderick and the narrator temporarily place Lady Madeline's coffin?</div>
+            <ul class="options-list">
+                <li><input type="radio" id="q7a" name="q7" value="A"><label for="q7a">A) In a peaceful churchyard cemetery miles from the house</label></li>
+                <li><input type="radio" id="q7b" name="q7" value="B"><label for="q7b">B) In an ancient, dark iron-bound vault beneath the mansion's walls</label></li>
+                <li><input type="radio" id="q7c" name="q7" value="C"><label for="q7c">C) At the bottom of the deep, murky tarn outside</label></li>
+                <li><input type="radio" id="q7d" name="q7" value="D"><label for="q7d">D) In an abandoned tower room on the upper floor</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">8. What occurs while the narrator is reading an antique volume aloud to Roderick during the storm?</div>
+            <ul class="options-list">
+                <li><input type="radio" id="q8a" name="q8" value="A"><label for="q8a">A) The house catches fire from a sudden lightning strike</label></li>
+                <li><input type="radio" id="q8b" name="q8" value="B"><label for="q8b">B) Roderick falls asleep peacefully for the first time</label></li>
+                <li><input type="radio" id="q8c" name="q8" value="C"><label for="q8c">C) Strange, hollow sounds from the mansion echo the actions described in the book</label></li>
+                <li><input type="radio" id="q8d" name="q8" value="D"><label for="q8d">D) A group of concerned neighbors arrives to assist them</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">9. What shocking revelation happens when the chamber doors fly open?</div>
+            <ul class="options-list">
+                <li><input type="radio" id="q9a" name="q9" value="A"><label for="q9a">A) The house has completely flooded from the storm</label></li>
+                <li><input type="radio" id="q9b" name="q9" value="B"><label for="q9b">B) Lady Madeline stands there, bloodied from escaping her tomb, and collapses onto Roderick</label></li>
+                <li><input type="radio" id="q9c" name="q9" value="C"><label for="q9c">C) A phantom spirit appears to drive the narrator away</label></li>
+                <li><input type="radio" id="q9d" name="q9" value="D"><label for="q9d">D) The local authorities arrive to arrest Roderick</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">10. What is the ultimate fate of the House of Usher at the conclusion of the story?</div>
+            <ul class="options-list">
+                <li><input type="radio" id="q10a" name="q10" value="A"><label for="q10a">A) It is successfully repaired and inherited by the narrator</label></li>
+                <li><input type="radio" id="q10b" name="q10" value="B"><label for="q10b">B) It remains standing, completely frozen in time</label></li>
+                <li><input type="radio" id="q10c" name="q10" value="C"><label for="q10c">C) It bursts into flames and burns to ash</label></li>
+                <li><input type="radio" id="q10d" name="q10" value="D"><label for="q10d">D) The structural fissure widens, causing the mansion to split and sink entirely into the tarn</label></li>
+            </ul>
+        </div>
+
+        <h2>Part 3: Literary Devices Analysis</h2>
+        <p style="font-size: 10pt; color: #555; margin-bottom: 20px; font-style: italic;">
+            Instructions: Review the selected quotes from the story. Identify whether the quote contains a Simile or a Metaphor, and explain what comparison is being made and how it enhances the story's mood or meaning.
+        </p>
+
+        <div class="analysis-block">
+            <div class="question-text">Item 1: Quote Analysis</div>
+            <div class="analysis-quote">"The windows were dark, vacant eyes staring out into the void..."</div>
+            <textarea class="write-in-textarea" placeholder="Identify device (Simile/Metaphor) and write your analysis here..."></textarea>
+        </div>
+
+        <div class="analysis-block">
+            <div class="question-text">Item 2: Quote Analysis</div>
+            <div class="analysis-quote">"The ancient house stood like a rotting skull upon the forgotten hillside."</div>
+            <textarea class="write-in-textarea" placeholder="Identify device (Simile/Metaphor) and write your analysis here..."></textarea>
+        </div>
+
+        <div class="analysis-block">
+            <div class="question-text">Item 3: Quote Analysis</div>
+            <div class="analysis-quote">"His skin was as pale as a freshly carved marble tombstone."</div>
+            <textarea class="write-in-textarea" placeholder="Identify device (Simile/Metaphor) and write your analysis here..."></textarea>
+        </div>
+
+        <div class="analysis-block">
+            <div class="question-text">Item 4: Quote Analysis</div>
+            <div class="analysis-quote">"The ancient vault was a heavy iron cage of absolute dark..."</div>
+            <textarea class="write-in-textarea" placeholder="Identify device (Simile/Metaphor) and write your analysis here..."></textarea>
+        </div>
+
+        <div class="analysis-block">
+            <div class="question-text">Item 5: Quote Analysis</div>
+            <div class="analysis-quote">"...and the dark, silent waters of the isolated tarn were a closing mouth, swallowing the fragments..."</div>
+            <textarea class="write-in-textarea" placeholder="Identify device (Simile/Metaphor) and write your analysis here..."></textarea>
+        </div>
+    </form>
+
+</body>
+</html>
